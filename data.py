@@ -1,7 +1,18 @@
-"""In-memory "database": plain Python lists of dictionaries.
-
-Everything here is reset every time the server restarts (no database on purpose).
+"""Seed data: the rows inserted into the SQLite database when it is first created
+(and again by `python db.py --reset`). The API itself never reads these lists.
 """
+
+# ---------------------------------------------------------------------------
+# USERS (accounts that can log in)
+# Only password HASHES are stored (werkzeug scrypt), never plain text.
+#   admin / Admin@TBS2026      tbs_student / Pfe@2026
+# ---------------------------------------------------------------------------
+users = [
+    {"username": "admin",
+     "password_hash": "scrypt:32768:8:1$6R6ODp545zL8kKp5$dc81bd2bee336eb3055f6de0aaa31955635afb5da3ee868c9a23d1a584ff597f4c78c7e521007a2f322b031c4662cc64ed424e44dbce68519e9a94a3be691c73"},
+    {"username": "tbs_student",
+     "password_hash": "scrypt:32768:8:1$kefAXDXEppo7YhGs$a05724c0c92f594387bd7244010fe83dd436e4c02875a3326ff651d283ad381bb4b14efe092b4ae8b8a403b0e781fa1173d034f2c6f9b71a056bb430d72425e1"},
+]
 
 # ---------------------------------------------------------------------------
 # STUDENTS

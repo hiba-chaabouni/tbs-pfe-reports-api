@@ -5,6 +5,7 @@ __pycache__/
 .git/
 .gitignore
 logs/
+data/
 postman/
 .postman/
 insomnia/

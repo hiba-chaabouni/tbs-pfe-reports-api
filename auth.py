@@ -9,22 +9,18 @@ from werkzeug.security import check_password_hash
 
 from config import (ACCESS_TOKEN_EXPIRES_SECONDS, JWT_ALGORITHM,
                     REFRESH_TOKEN_EXPIRES_SECONDS, SECRET_KEY)
+from db import get_db
 from errors import ApiError
 
-# Hard-coded users. Only password HASHES are stored (werkzeug scrypt), never plain text.
-users = [
-    {"username": "admin",
-     "password_hash": "scrypt:32768:8:1$6R6ODp545zL8kKp5$dc81bd2bee336eb3055f6de0aaa31955635afb5da3ee868c9a23d1a584ff597f4c78c7e521007a2f322b031c4662cc64ed424e44dbce68519e9a94a3be691c73"},
-    {"username": "tbs_student",
-     "password_hash": "scrypt:32768:8:1$kefAXDXEppo7YhGs$a05724c0c92f594387bd7244010fe83dd436e4c02875a3326ff651d283ad381bb4b14efe092b4ae8b8a403b0e781fa1173d034f2c6f9b71a056bb430d72425e1"},
-]
-
 # In-memory blocklist: the unique id (jti) of every revoked token.
+# (Emptied on restart; tokens also expire on their own.)
 revoked_tokens = set()
 
 
 def check_credentials(username, password):
-    user = next((u for u in users if u["username"] == username), None)
+    """Users live in the 'users' table. Only password HASHES are stored (werkzeug scrypt)."""
+    user = get_db().fetch_one(
+        "SELECT password_hash FROM users WHERE username = ?", [username])
     return user is not None and check_password_hash(user["password_hash"], password)
 
 

@@ -11,4 +11,8 @@ services:
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY is missing - copy .env.example to .env}
       ACCESS_TOKEN_EXPIRES_SECONDS: ${ACCESS_TOKEN_EXPIRES_SECONDS:-300}
       FLASK_DEBUG: "0"
+    volumes:
+      # Windows folder ./data <-> /app/data in the container (where DB_PATH points).
+      # The .db file lives on your disk, so it survives "docker compose down".
+      - ./data:/app/data
     restart: unless-stopped

@@ -8,6 +8,11 @@ DEBUG = os.environ.get("FLASK_DEBUG", "1") == "1"
 # Adds GET /debug/error, a route that crashes on purpose to demo the 500 handler.
 ENABLE_ERROR_DEMO_ROUTE = True
 
+# SQLite database file. Created automatically (with its folder) on first run.
+# Default: data/tbs_pfe.db next to this file. Override with the DB_PATH env variable.
+DB_PATH = os.environ.get(
+    "DB_PATH", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "tbs_pfe.db"))
+
 # ---------------------------------------------------------------------------
 # JWT settings
 # ---------------------------------------------------------------------------

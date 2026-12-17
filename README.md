@@ -8,6 +8,16 @@ PFE (Projet de Fin d'Études) reports and lets them explore topics.
 - **Privacy**: a student's ID (CIN-inspired) is never returned by a public route.
 - **Every response is JSON**, including all errors.
 
+### At a glance
+
+| | |
+|---|---|
+| **Stack** | Python · Flask · SQLite · JWT · Docker (gunicorn) · Postman / Insomnia |
+| **Features** | Public search of reports (keyword, type, major, year) · protected create / update / delete · token login, refresh and logout |
+| **Data quality** | Body checks (400), value checks (422), relationship rules and constraints (409), JSON error handlers |
+| **Run it** | Create `.env` from `.env.example`, run `docker compose up --build`, then open `http://127.0.0.1:5000` ([full setup](#setup-and-run-windows-powershell)) |
+| **Try it** | Ready-made Postman and Insomnia collections in `postman/` and `insomnia/` |
+
 ## Project structure
 
 | File | Role |
